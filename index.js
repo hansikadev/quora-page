@@ -26,7 +26,7 @@ let posts=[
     },
     {
         id:uuidv4(),
-        username:"rahul kumar",
+        username:"rahul kumar", 
         content:"i am happy"
     }
 ];
@@ -51,12 +51,14 @@ app.post("/posts",(req,res)=>{
 app.get("/posts/:id",(req,res)=>{
     let{id}=req.params;
     let post=posts.find((p)=>id===p.id);
-    if (!post) {
+    if (!post) { 
         return res.status(404).send("Post not found");
     }
     res.render("show.ejs",{post}); 
 }); //show individual post page 
 
+//for editing a post
+//using patch method to update the content of a post
 app.patch("/posts/:id",(req,res)=>{
     let {id}=req.params;
     let newcontent=req.body.content;
@@ -68,10 +70,20 @@ app.patch("/posts/:id",(req,res)=>{
     res.redirect("/posts");
 });
 
+
 app.get("/posts/:id/edit",(req,res)=>{
     let {id}=req.params;
     let post=posts.find((p)=>id===p.id);
+    if (!post) { 
+        return res.status(404).send("Post not found");
+    }
     res.render("edit.ejs",{post});
+})
+
+app.delete("/posts/:id",(req,res)=>{
+    let {id}=req.params;
+    posts=posts.filter((p)=>id !==p.id);
+    res.redirect("/posts");
 })
 app.listen(port,()=>{
     console.log("listening to port :8080")

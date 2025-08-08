@@ -15,6 +15,9 @@
             <br>
             <a href="http://localhost:8080/posts/<%=post.id%>">View in detail</a>
             <a href="http://localhost:8080/posts/<%=post.id%>/edit">edit</a>
+            <form method="post" action="http://localhost:8080/posts/<%=post.id%>?_method=DELETE">
+                <button>Delete post</button>
+            </form>
         </div>
     <% } %>
 
